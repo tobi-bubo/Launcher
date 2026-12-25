@@ -33,6 +33,24 @@ void VerifyJavaInstall::executeTask() {
 
     auto javaVersion = m_inst->getJavaVersion();
     auto minecraftComponent = m_inst->getPackProfile()->getComponent("net.minecraft");
+    auto versionFile = minecraftComponent->getVersionFile();
+    auto javaVersionInfo = versionFile ? versionFile->javaVersion : QJsonObject();
+    auto requiredJavaVersion = javaVersionInfo.value("majorVersion").toInt();
+
+    if (requiredJavaVersion > 0)
+    {
+        if (javaVersion.major() < requiredJavaVersion)
+        {
+            auto message = tr("Minecraft %1 requires Java %2 or newer")
+                               .arg(minecraftComponent->getVersion())
+                               .arg(requiredJavaVersion);
+            emit logLine(message, MessageLevel::Fatal);
+            emitFailed(message);
+            return;
+        }
+        emitSucceeded();
+        return;
+    }
 
     // Java 21 Requirement
     if (minecraftComponent->getReleaseDateTime() >= g_VersionFilterData.java21BeginsDate) {

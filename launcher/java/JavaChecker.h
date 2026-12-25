@@ -36,6 +36,7 @@ class JavaChecker : public QObject
 public:
     explicit JavaChecker(QObject *parent = 0);
     void performCheck();
+    static bool is64BitArchitecture(const QString &architecture);
 
     QString m_path;
     QString m_args;

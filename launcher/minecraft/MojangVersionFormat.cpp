@@ -155,6 +155,10 @@ void MojangVersionFormat::readVersionProperties(const QJsonObject &in, VersionFi
         }
     }
     Bits::readString(in, "type", out->type);
+    if (in.value("javaVersion").isObject())
+    {
+        out->javaVersion = in.value("javaVersion").toObject();
+    }
 
     Bits::readString(in, "assets", out->assets);
     if(in.contains("assetIndex"))
@@ -236,6 +240,10 @@ void MojangVersionFormat::writeVersionProperties(const VersionFile* in, QJsonObj
     writeString(out, "mainClass", in->mainClass);
     writeString(out, "minecraftArguments", in->minecraftArguments);
     writeString(out, "type", in->type);
+    if (!in->javaVersion.isEmpty())
+    {
+        out.insert("javaVersion", in->javaVersion);
+    }
     if(!in->releaseTime.isNull())
     {
         writeString(out, "releaseTime", timeToS3Time(in->releaseTime));

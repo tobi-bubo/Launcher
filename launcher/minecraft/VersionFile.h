@@ -3,6 +3,7 @@
 #include <QString>
 #include <QStringList>
 #include <QDateTime>
+#include <QJsonObject>
 #include <QSet>
 
 #include <memory>
@@ -59,6 +60,9 @@ public: /* data */
 
     /// Mojang: type of the Minecraft version
     QString type;
+
+    /// Mojang: Java runtime requirement for this version
+    QJsonObject javaVersion;
 
     /// Mojang: the time this version was actually released by Mojang
     QDateTime releaseTime;

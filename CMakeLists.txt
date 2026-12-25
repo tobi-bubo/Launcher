@@ -189,7 +189,7 @@ endif()
 if(Launcher_LAYOUT_REAL STREQUAL "mac-bundle")
     set(BINARY_DEST_DIR "${Launcher_Name}.app/Contents/MacOS")
     set(LIBRARY_DEST_DIR "${Launcher_Name}.app/Contents/MacOS")
-    set(PLUGIN_DEST_DIR "${Launcher_Name}.app/Contents/MacOS")
+    set(PLUGIN_DEST_DIR "${Launcher_Name}.app/Contents/PlugIns")
     set(RESOURCES_DEST_DIR "${Launcher_Name}.app/Contents/Resources")
     set(JARS_DEST_DIR "${Launcher_Name}.app/Contents/MacOS/jars")
 
@@ -210,6 +210,18 @@ if(Launcher_LAYOUT_REAL STREQUAL "mac-bundle")
 
     # directories to look for dependencies
     set(DIRS ${QT_LIBS_DIR} ${QT_LIBEXECS_DIR} ${CMAKE_LIBRARY_OUTPUT_DIRECTORY} ${CMAKE_RUNTIME_OUTPUT_DIRECTORY})
+    find_program(BREW_EXECUTABLE brew)
+    if(BREW_EXECUTABLE)
+        execute_process(
+            COMMAND "${BREW_EXECUTABLE}" --prefix brotli
+            OUTPUT_VARIABLE BROTLI_PREFIX
+            OUTPUT_STRIP_TRAILING_WHITESPACE
+            RESULT_VARIABLE BROTLI_PREFIX_RESULT
+        )
+        if("${BROTLI_PREFIX_RESULT}" STREQUAL "0" AND EXISTS "${BROTLI_PREFIX}/lib")
+            list(APPEND DIRS "${BROTLI_PREFIX}/lib")
+        endif()
+    endif()
 
     # install as bundle
     set(INSTALL_BUNDLE "full")

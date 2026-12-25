@@ -478,6 +478,11 @@ add_unit_test(JavaVersion
     LIBS Launcher_logic
     )
 
+add_unit_test(JavaChecker
+    SOURCES java/JavaChecker_test.cpp
+    LIBS Launcher_logic
+    )
+
 set(TRANSLATIONS_SOURCES
     translations/TranslationsModel.h
     translations/TranslationsModel.cpp

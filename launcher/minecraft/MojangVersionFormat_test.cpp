@@ -47,6 +47,20 @@ slots:
         writeJson("1.9-passthorugh.json", doc2);
         QCOMPARE(doc.toJson(), doc2.toJson());
     }
+
+    void test_JavaVersionRoundTrip()
+    {
+        auto root = readJson("data/1.9-simple.json").object();
+        QJsonObject javaVersion;
+        javaVersion.insert("component", "java-runtime-gamma");
+        javaVersion.insert("majorVersion", 25);
+        root.insert("javaVersion", javaVersion);
+
+        auto versionFile = MojangVersionFormat::versionFileFromJson(QJsonDocument(root), "java-version.json");
+        QCOMPARE(versionFile->javaVersion.value("majorVersion").toInt(), 25);
+        QCOMPARE(MojangVersionFormat::versionFileToJson(versionFile).object().value("javaVersion").toObject(),
+                 javaVersion);
+    }
 };
 
 QTEST_GUILESS_MAIN(MojangVersionFormatTest)

@@ -14,6 +14,12 @@ JavaChecker::JavaChecker(QObject *parent) : QObject(parent)
 {
 }
 
+bool JavaChecker::is64BitArchitecture(const QString &architecture)
+{
+    return architecture == "x86_64" || architecture == "amd64" ||
+           architecture == "aarch64" || architecture == "arm64";
+}
+
 void JavaChecker::performCheck()
 {
     QString checkerJar = FS::PathCombine(APPLICATION->getJarsPath(), "JavaCheck.jar");
@@ -129,7 +135,7 @@ void JavaChecker::finished(int exitcode, QProcess::ExitStatus status)
     auto os_arch = results["os.arch"];
     auto java_version = results["java.version"];
     auto java_vendor = results["java.vendor"];
-    bool is_64 = os_arch == "x86_64" || os_arch == "amd64";
+    bool is_64 = is64BitArchitecture(os_arch);
 
 
     result.validity = JavaCheckResult::Validity::Valid;
